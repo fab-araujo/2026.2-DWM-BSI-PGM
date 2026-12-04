@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block titulo %}Pontos de retirada - AgroFeira Paragominas{% endblock %}
+
+{% block conteudo %}
+  <h2>Meus pontos de retirada</h2>
+
+  <p class="acoes">
+    <a class="botao" href="{% url 'catalogo:painel_ponto_novo' %}">Cadastrar ponto</a>
+    <a href="{% url 'catalogo:painel' %}">Voltar ao painel</a>
+  </p>
+
+  {% if pontos %}
+    <table class="carrinho">
+      <thead>
+        <tr><th>Ponto</th><th>Município</th><th>Endereço</th><th>Horário</th></tr>
+      </thead>
+      <tbody>
+        {% for ponto in pontos %}
+          <tr>
+            <td>{{ ponto.nome }}</td>
+            <td>{{ ponto.municipio|default:"-" }}</td>
+            <td>{{ ponto.endereco }}</td>
+            <td>{{ ponto.horario }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="vazio">Você ainda não tem ponto de retirada.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "portal/base.html" %}
+{% load formato %}
+{% block titulo %}Catálogo · Portal do comprador{% endblock %}
+{% block conteudo %}
+<h2>O que a feira tem hoje</h2>
+{% if pagina is None %}
+  <p class="aviso">O catálogo da feira está fora do ar neste momento. Tente de novo em alguns minutos.</p>
+{% else %}
+  <p><small>Mostrando {{ pagina.results|length }} de {{ pagina.count }} produtos.</small></p>
+  <table>
+    <tr><th>Produto</th><th>Produtor</th><th>Preço</th><th>Agora</th></tr>
+    {% for produto in pagina.results %}
+    <tr>
+      <td>{{ produto.nome }}{% if produto.variedade %} <small>({{ produto.variedade }})</small>{% endif %}</td>
+      <td>{{ produto.produtor.nome }}</td>
+      <td>{{ produto.preco_centavos|reais }} / {{ produto.unidade.sigla }}</td>
+      <td>{% if produto.disponivel_agora %}na safra{% else %}fora da safra{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+{% endblock %}

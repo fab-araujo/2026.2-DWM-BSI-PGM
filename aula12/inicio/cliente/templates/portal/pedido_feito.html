@@ -1,0 +1,17 @@
+{% extends "portal/base.html" %}
+{% load formato %}
+{% block titulo %}Pedido feito · Portal do comprador{% endblock %}
+{% block conteudo %}
+<div class="ok">
+  <h2>Pedido recebido pela feira</h2>
+  <p>Código do pedido: <strong>{{ pedido.codigo }}</strong></p>
+  <p>Retirada: ponto {{ pedido.ponto_retirada }} · situação: {{ pedido.situacao }}</p>
+</div>
+<table>
+  <tr><th>Produto</th><th>Quantidade</th><th>Preço</th></tr>
+  {% for item in pedido.itens_do_pedido %}
+  <tr><td>{{ item.nome_produto }}</td><td>{{ item.quantidade }} {{ item.nome_unidade }}</td><td>{{ item.preco_unitario_centavos|reais }}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="{% url 'portal:pedido' %}">Fazer outro pedido</a></p>
+{% endblock %}

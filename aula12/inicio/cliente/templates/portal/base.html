@@ -1,0 +1,21 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Portal do comprador{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body>
+  <header>
+    <h1>Portal do comprador · Feira de Paragominas</h1>
+    <nav>
+      <a href="{% url 'portal:catalogo' %}">Catálogo</a>
+      <a href="{% url 'portal:pedido' %}">Fazer um pedido</a>
+    </nav>
+  </header>
+  <main>
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

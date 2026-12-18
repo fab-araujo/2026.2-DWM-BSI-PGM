@@ -1,0 +1,35 @@
+{% extends "portal/base.html" %}
+{% load formato %}
+{% block titulo %}Fazer um pedido · Portal do comprador{% endblock %}
+{% block conteudo %}
+<h2>Fazer um pedido</h2>
+{% if estado == "recusado" %}
+  <div class="erro">
+    <strong>A feira recusou o pedido:</strong>
+    <ul>{% for frase in erros|mensagens %}<li>{{ frase }}</li>{% endfor %}</ul>
+  </div>
+{% elif estado == "indisponivel" %}
+  <p class="aviso">Não conseguimos falar com a feira agora. Nada foi pedido; tente de novo em alguns minutos.</p>
+{% endif %}
+{% if pagina is None or pontos is None %}
+  <p class="aviso">A feira está fora do ar neste momento, e sem ela não dá para montar o pedido: faltam os produtos ou os pontos de retirada.</p>
+{% else %}
+<form method="post">
+  {% csrf_token %}
+  <p><label for="comprador">Seu nome</label><input id="comprador" name="comprador" required maxlength="80"></p>
+  <p><label for="telefone">Telefone</label><input id="telefone" name="telefone" required maxlength="20"></p>
+  <p><label for="ponto">Onde retirar</label>
+    <select id="ponto" name="ponto" required>
+      {% for numero, nome in pontos %}<option value="{{ numero }}">{{ nome }}</option>{% endfor %}
+    </select></p>
+  <p><label for="produto">Produto</label>
+    <select id="produto" name="produto" required>
+      {% for produto in pagina.results %}
+      <option value="{{ produto.slug }}">{{ produto.nome }} — {{ produto.preco_centavos|reais }} / {{ produto.unidade.sigla }}</option>
+      {% endfor %}
+    </select></p>
+  <p><label for="quantidade">Quantidade <small>(use ponto: 2.5)</small></label><input id="quantidade" name="quantidade" required></p>
+  <p><button type="submit">Pedir</button></p>
+</form>
+{% endif %}
+{% endblock %}

@@ -14,7 +14,7 @@ e a documentação que sustenta. Falhar é um bom resultado, se for verdadeiro.
 - **Resultado:** <passou | falhou | passou com ressalva> — <uma frase: o que um `git add .` faria sem o `.gitignore`>
 - **Documentação que sustenta:** *gitignore*, do Git (https://git-scm.com/docs/gitignore): <uma frase sobre o que a página afirma e apoia a sua conclusão>
 
-## Verificação 2 — <título: uma afirmação sobre o seu sistema>
+## Verificação 2 — <título: uma afirmação sobre o seu sistema (diferente das da apostila e dos defeitos da Parte C)>
 
 - **O que verifiquei:** <uma frase>
 - **Como verifiquei:** <o comando ou a ação, para quem quiser repetir>
@@ -30,10 +30,6 @@ e a documentação que sustenta. Falhar é um bom resultado, se for verdadeiro.
 
 (os mesmos cinco itens)
 
-## Verificação 5 — <título>
+## O aplicativo de celular do produtor, sobre a minha API
 
-(os mesmos cinco itens)
-
-## O aplicativo de celular que consumiria a minha API
-
-<um texto de dez a quinze linhas: ao menos quatro endpoints (verbo e caminho) que ele chamaria e para quê; como se autentica e onde guarda o token; ao menos três coisas que faltariam na API e o que ele faz sem rede; e o que esta disciplina não construiu>
+<um texto de dez a quinze linhas: ao menos quatro endpoints (verbo e caminho, entre eles o `GET /api/painel/pedidos/`) e para quê; como o aplicativo se autentica e onde guarda o token; a sequência de requisições para ver os pedidos da semana, com o que ele faz no 200, no 401 e no 429; três coisas concretas que faltam na API e o que ele faz sem rede>

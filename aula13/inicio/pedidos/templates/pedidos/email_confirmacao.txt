@@ -1,0 +1,9 @@
+{% load moeda %}Olá, {{ pedido.comprador }}!
+
+Recebemos o seu pedido {{ pedido.codigo }}.
+
+{% for item in itens %}- {{ item.quantidade|floatformat:"-3" }} {{ item.nome_unidade }} de {{ item.nome_produto }} ({{ item.nome_produtor }}), a {{ item.preco_unitario_centavos|reais }} cada
+{% endfor %}
+Retirada: {{ pedido.ponto_retirada.nome }}, {{ pedido.ponto_retirada.horario }}.
+
+AgroFeira Paragominas
